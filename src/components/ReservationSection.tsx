@@ -346,9 +346,9 @@ export default function ReservationSection({ language }: ReservationSectionProps
               </div>
 
               <div className="text-[10px] text-neutral-500 font-sans max-w-sm">
-                {language === 'pl' 
-                  ? `Cyfrowy bilet potwierdzający został wysłany na adres: ${confirmedReservation.email}. W sprawie modyfikacji lub anulowania rezerwacji, prosimy o kontakt pod numerem +48 22 555 01 28.` 
-                  : `A digital confirmation pass has been dispatched to ${confirmedReservation.email}. For modification or early cancellation, dial +1 (212) 555-0128.`}
+                {language === 'pl'
+                  ? `Potwierdzenie zostało zapisane dla adresu: ${confirmedReservation.email}. W sprawie modyfikacji lub anulowania rezerwacji prosimy o kontakt pod numerem +48 500 458 966.`
+                  : `Reservation details recorded for ${confirmedReservation.email}. For modifications or cancellation, please contact us at +48 500 458 966.`}
               </div>
 
               {/* Return shortcut */}

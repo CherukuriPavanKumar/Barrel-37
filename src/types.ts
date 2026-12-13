@@ -28,7 +28,7 @@ export interface Reservation {
   created_at?: string;
 }
 
-export type ActivePage = 'home' | 'menu' | 'ambience' | 'about' | 'find-us' | 'reservation' | 'admin';
+export type ActivePage = 'home' | 'reservation' | 'admin';
 
 export type Language = 'en' | 'pl';
 
