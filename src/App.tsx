@@ -5,43 +5,43 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import MenuSection from './components/MenuSection';
-import AboutSection from './components/AboutSection';
-import ReservationSection from './components/ReservationSection';
-import AmbienceSection from './components/AmbienceSection';
+import GallerySection from './components/GallerySection';
 import FindUsSection from './components/FindUsSection';
+import ReservationSection from './components/ReservationSection';
 import AdminPanel from './components/AdminPanel';
 import AgeGate from './components/AgeGate';
 import { ApiService } from './services/api';
 
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>('home');
+  const [activeSection, setActiveSection] = useState<'top' | 'menu' | 'find-us'>('top');
   const [currentTime, setCurrentTime] = useState<string>('18:00:00');
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>('pl');
 
   // Menu items state with backend sync
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-  const [isLoadingMenu, setIsLoadingMenu] = useState(true);
 
   useEffect(() => {
     const fetchMenu = async () => {
-      setIsLoadingMenu(true);
       const data = await ApiService.getMenuItems();
       setMenuItems(data);
-      setIsLoadingMenu(false);
     };
     fetchMenu();
   }, []);
 
+  // Keep <html lang="..."> synced with selected language
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const handleAddMenuItem = async (item: MenuItem) => {
-    // Optimistic update
     setMenuItems([item, ...menuItems]);
     const updated = await ApiService.addMenuItem(item);
     setMenuItems(updated);
   };
 
   const handleDeleteMenuItem = async (id: string) => {
-    // Optimistic update
-    setMenuItems(menuItems.filter(item => item.id !== id));
+    setMenuItems(menuItems.filter((item) => item.id !== id));
     const updated = await ApiService.deleteMenuItem(id);
     setMenuItems(updated);
   };
@@ -51,9 +51,35 @@ export default function App() {
     setMenuItems(defaultMenu);
   };
 
-  // Multi-page scrolls reset
+  const scrollToSection = (section: 'top' | 'menu' | 'find-us') => {
+    setActiveSection(section);
+    if (section === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(section);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleNavigateHomeSection = (section: 'top' | 'menu' | 'find-us') => {
+    if (activePage !== 'home') {
+      setActivePage('home');
+      setActiveSection(section);
+      setTimeout(() => {
+        scrollToSection(section);
+      }, 180);
+    } else {
+      scrollToSection(section);
+    }
+  };
+
+  // Scroll to top when switching to reservation or admin views
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (activePage !== 'home') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
   }, [activePage]);
 
   // Handle direct url navigation and redirect /admin to admin screen
@@ -62,49 +88,43 @@ export default function App() {
       const path = window.location.pathname;
       const hash = window.location.hash;
       const search = window.location.search;
-      
+
       if (
-        path === '/admin' || 
-        path.endsWith('/admin') || 
-        path.endsWith('/admin/') || 
-        hash === '#/admin' || 
-        hash === '#admin' || 
+        path === '/admin' ||
+        path.endsWith('/admin') ||
+        path.endsWith('/admin/') ||
+        hash === '#/admin' ||
+        hash === '#admin' ||
         search.includes('page=admin')
       ) {
         setActivePage('admin');
-        
-        // Silently redirect URL back to `/` so internal client-side navigation operates smoothly on refresh
+
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, '', '/');
         }
       }
     };
 
-    // Run on initial mount
     checkAdminNavigation();
-
-    // Catch forward/backward history and popstate triggers
     window.addEventListener('popstate', checkAdminNavigation);
     return () => {
       window.removeEventListener('popstate', checkAdminNavigation);
     };
   }, []);
 
-  // Kraków Kazimierz timezone ticking clock (Europe/Warsaw)
+  // Kraków timezone ticking clock (Europe/Warsaw)
   useEffect(() => {
     const updateTime = () => {
       try {
-        const targetTimeZone = 'Europe/Warsaw';
-        const formattedTime = new Date().toLocaleTimeString('en-US', {
-          timeZone: targetTimeZone,
+        const formattedTime = new Date().toLocaleTimeString('en-GB', {
+          timeZone: 'Europe/Warsaw',
           hour12: false,
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit'
+          second: '2-digit',
         });
         setCurrentTime(formattedTime);
-      } catch (e) {
-        // Fallback offset calculations (Kraków is UTC+1 / UTC+2 DST in Europe)
+      } catch {
         const d = new Date();
         const hour = (d.getUTCHours() + 2) % 24;
         const mins = d.getUTCMinutes().toString().padStart(2, '0');
@@ -121,21 +141,23 @@ export default function App() {
   return (
     <div className="bg-black min-h-screen text-[#F4F0EA] flex flex-col font-sans select-none selection:bg-[#cbbba0] selection:text-black antialiased relative">
       <AgeGate language={language} />
-      
-      {/* Decorative vertical outer grid lines for speakeasy Gola wireframe design */}
-      <div className="absolute inset-y-0 left-4 md:left-8 w-px bg-neutral-950 pointer-events-none z-10"></div>
-      <div className="absolute inset-y-0 right-4 md:right-8 w-px bg-neutral-950 pointer-events-none z-10"></div>
 
-      {/* Main Header Overlay */}
-      <Header 
-        activePage={activePage} 
-        setActivePage={setActivePage} 
-        currentTime={currentTime} 
+      {/* Decorative vertical outer grid lines */}
+      <div className="absolute inset-y-0 left-4 md:left-8 w-px bg-neutral-950 pointer-events-none z-10" />
+      <div className="absolute inset-y-0 right-4 md:right-8 w-px bg-neutral-950 pointer-events-none z-10" />
+
+      {/* Main Header */}
+      <Header
+        activePage={activePage}
+        activeSection={activeSection}
+        onNavigateHomeSection={handleNavigateHomeSection}
+        setActivePage={setActivePage}
+        currentTime={currentTime}
         language={language}
         setLanguage={setLanguage}
       />
 
-      {/* Main Layout Area of Pages */}
+      {/* Main Layout Area */}
       <main className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
@@ -143,40 +165,26 @@ export default function App() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             {activePage === 'home' && (
-              <Hero 
-                setActivePage={setActivePage} 
-                language={language}
-              />
+              <>
+                <Hero
+                  onExploreMenu={() => handleNavigateHomeSection('menu')}
+                  setActivePage={setActivePage}
+                  language={language}
+                />
+                <MenuSection language={language} menuItems={menuItems} />
+                <GallerySection language={language} />
+                <FindUsSection
+                  language={language}
+                  onReserveClick={() => setActivePage('reservation')}
+                />
+              </>
             )}
-            {activePage === 'menu' && (
-              <MenuSection 
-                language={language}
-                menuItems={menuItems}
-              />
-            )}
-            {activePage === 'ambience' && (
-              <AmbienceSection 
-                language={language}
-              />
-            )}
-            {activePage === 'about' && (
-              <AboutSection 
-                language={language}
-              />
-            )}
-            {activePage === 'find-us' && (
-              <FindUsSection 
-                language={language}
-              />
-            )}
-            {activePage === 'reservation' && (
-              <ReservationSection 
-                language={language}
-              />
-            )}
+
+            {activePage === 'reservation' && <ReservationSection language={language} />}
+
             {activePage === 'admin' && (
               <AdminPanel
                 language={language}
@@ -191,11 +199,11 @@ export default function App() {
       </main>
 
       {/* Persistent Footer */}
-      <Footer 
-        setActivePage={setActivePage} 
+      <Footer
+        onNavigateHomeSection={handleNavigateHomeSection}
+        setActivePage={setActivePage}
         language={language}
       />
-
     </div>
   );
 }
