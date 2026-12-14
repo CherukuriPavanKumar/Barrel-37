@@ -44,7 +44,16 @@ export interface TranslationDict {
   findWhatsappBtn: string;
   findEmailBtn: string;
   findBookBtn: string;
-  findLinkPending: string;
+  followHeading: string;
+  followSubtext: string;
+  followUsLabel: string;
+  facebookLabel: string;
+  facebookDesc: string;
+  instagramLabel: string;
+  instagramDesc: string;
+  googleReviewsLabel: string;
+  googleReviewsDesc: string;
+  googleReviewsShort: string;
 
   // Reservations Form
   resTitlePre: string;
@@ -138,7 +147,16 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     findWhatsappBtn: 'WhatsApp',
     findEmailBtn: 'Email Us',
     findBookBtn: 'Reserve a Table',
-    findLinkPending: 'Link pending client confirmation',
+    followHeading: 'Follow Barrel 37',
+    followSubtext: 'Stay connected with Barrel 37 and discover our latest updates.',
+    followUsLabel: 'Follow Us',
+    facebookLabel: 'Facebook',
+    facebookDesc: 'Visit us on Facebook',
+    instagramLabel: 'Instagram',
+    instagramDesc: 'Follow us on Instagram',
+    googleReviewsLabel: 'Google Reviews',
+    googleReviewsDesc: 'Read Reviews · Share Your Experience',
+    googleReviewsShort: 'Read Reviews',
 
     resTitlePre: 'Reservations',
     resTitle: 'Reserve a',
@@ -227,7 +245,16 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     findWhatsappBtn: 'WhatsApp',
     findEmailBtn: 'Napisz E-mail',
     findBookBtn: 'Zarezerwuj Stolik',
-    findLinkPending: 'Link oczekuje na potwierdzenie klienta',
+    followHeading: 'Obserwuj Barrel 37',
+    followSubtext: 'Bądź na bieżąco z nowościami i wydarzeniami w Barrel 37.',
+    followUsLabel: 'Obserwuj nas',
+    facebookLabel: 'Facebook',
+    facebookDesc: 'Odwiedź nas na Facebooku',
+    instagramLabel: 'Instagram',
+    instagramDesc: 'Obserwuj nas na Instagramie',
+    googleReviewsLabel: 'Opinie w Google',
+    googleReviewsDesc: 'Zobacz opinie · Podziel się swoją opinią',
+    googleReviewsShort: 'Zobacz opinie',
 
     resTitlePre: 'Rezerwacje',
     resTitle: 'Zarezerwuj',

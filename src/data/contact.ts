@@ -19,8 +19,7 @@ export const CONTACT_CONFIG = {
     'https://www.google.com/maps/search/?api=1&query=J%C3%B3zefa+Dietla+37%2C+31-062+Krak%C3%B3w%2C+Poland',
   mapsEmbedUrl:
     'https://maps.google.com/maps?width=100%25&height=600&hl=en&q=J%C3%B3zefa%20Dietla%2037,%2031-062%20Krak%C3%B3w,%20Poland+(Barrel%2037)&t=&z=15&ie=UTF8&iwloc=B&output=embed',
-  // Pending verified client URLs — populate once confirmed by the client
-  googleReviewsUrl: '',
-  facebookUrl: '',
-  instagramUrl: '',
+  facebookUrl: 'https://www.facebook.com/share/1CpHSQygqZ/?mibextid=wwXIfr',
+  instagramUrl: 'https://www.instagram.com/barrel37_krakow?fqnt=MWk3YXppbm1yNDd3dQ==',
+  googleReviewsUrl: 'https://maps.app.goo.gl/WsWxhfJxtsbtuUCX7?g_st=ic',
 } as const;

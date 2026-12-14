@@ -1,39 +1,23 @@
-import { MapPin, Phone, Mail, Clock, Calendar, MessageCircle, Star } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Calendar,
+  MessageCircle,
+  Star,
+  Facebook,
+  Instagram,
+  ArrowUpRight,
+} from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { CONTACT_CONFIG } from '../data/contact';
+import { GoogleMarkIcon } from './GoogleMarkIcon';
 
 interface FindUsSectionProps {
   language: Language;
   onReserveClick: () => void;
-}
-
-function FacebookIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.77l-.44 2.9h-2.33V22c4.78-.8 8.43-4.94 8.43-9.93z" />
-    </svg>
-  );
-}
-
-function InstagramIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
 }
 
 export default function FindUsSection({ language, onReserveClick }: FindUsSectionProps) {
@@ -69,7 +53,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
 
         {/* Info Grid split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Hours, Contact Details, Direct Actions & Social */}
+          {/* Left Column: Hours, Contact Details & Direct Actions */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Opening Hours card */}
             <div className="border border-neutral-900 bg-neutral-950/40 p-6 md:p-7">
@@ -112,7 +96,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
                   </p>
                   <a
                     href={CONTACT_CONFIG.phoneHref}
-                    className="font-sans text-cream hover:text-gold transition-colors font-medium mt-1 inline-block"
+                    className="font-sans text-cream hover:text-gold transition-colors font-medium mt-1 inline-block focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                   >
                     {CONTACT_CONFIG.phoneDisplay}
                   </a>
@@ -129,7 +113,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
                   </p>
                   <a
                     href={CONTACT_CONFIG.emailHref}
-                    className="font-sans text-cream hover:text-gold transition-colors font-medium mt-1 inline-block break-all"
+                    className="font-sans text-cream hover:text-gold transition-colors font-medium mt-1 inline-block break-all focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                   >
                     {CONTACT_CONFIG.email}
                   </a>
@@ -137,27 +121,26 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
               </div>
             </div>
 
-            {/* Direct Contact, Reservations & Social Actions */}
-            <div className="border border-neutral-900 bg-neutral-950/40 p-6 md:p-7 space-y-4">
-              {/* Primary Reservations CTA */}
+            {/* Direct Contact & Reservations Actions */}
+            <div className="border border-neutral-900 bg-neutral-950/40 p-6 md:p-7 space-y-3.5">
               <button
                 id="findus_btn_reserve"
                 type="button"
                 onClick={onReserveClick}
-                className="w-full py-3.5 px-5 bg-gold hover:bg-gold-dark text-black text-xs font-mono uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-5 bg-gold hover:bg-gold-dark text-black text-xs font-mono uppercase tracking-[0.2em] font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-cream focus-visible:outline-offset-2"
               >
                 <Calendar size={14} />
                 <span>{t.findBookBtn}</span>
               </button>
 
-              {/* WhatsApp & Email row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   id="findus_link_whatsapp"
                   href={CONTACT_CONFIG.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                  aria-label={`${t.findWhatsappBtn} — ${CONTACT_CONFIG.phoneDisplay}`}
+                  className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
                   <MessageCircle size={14} className="text-gold" />
                   <span>{t.findWhatsappBtn}</span>
@@ -166,92 +149,12 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
                 <a
                   id="findus_link_email"
                   href={CONTACT_CONFIG.emailHref}
-                  className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                  aria-label={`${t.findEmailBtn} — ${CONTACT_CONFIG.email}`}
+                  className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
                   <Mail size={14} className="text-gold" />
                   <span>{t.findEmailBtn}</span>
                 </a>
-              </div>
-
-              {/* Google Reviews Action */}
-              {CONTACT_CONFIG.googleReviewsUrl ? (
-                <a
-                  id="findus_link_google_reviews"
-                  href={CONTACT_CONFIG.googleReviewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-                >
-                  <Star size={14} className="text-gold" />
-                  <span>{t.findGoogleReviewsBtn}</span>
-                </a>
-              ) : (
-                <button
-                  id="findus_link_google_reviews"
-                  type="button"
-                  disabled
-                  title={t.findLinkPending}
-                  className="w-full py-3 px-4 border border-neutral-900 text-neutral-500 text-[11px] font-mono uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed opacity-75"
-                >
-                  <Star size={14} className="text-gold/60" />
-                  <span>{t.findGoogleReviewsBtn}</span>
-                </button>
-              )}
-
-              {/* Social Media Row: Facebook & Instagram */}
-              <div className="pt-2 border-t border-neutral-900 flex items-center justify-between gap-3">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">
-                  Social Media
-                </span>
-                <div className="flex items-center gap-3">
-                  {CONTACT_CONFIG.facebookUrl ? (
-                    <a
-                      id="findus_link_facebook"
-                      href={CONTACT_CONFIG.facebookUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Barrel 37 Bar and Kitchen Facebook"
-                      className="px-3 py-2 border border-neutral-800 hover:border-gold text-neutral-300 hover:text-gold transition-colors flex items-center gap-2 text-[10px] font-mono uppercase"
-                    >
-                      <FacebookIcon size={14} />
-                      <span>Facebook</span>
-                    </a>
-                  ) : (
-                    <span
-                      id="findus_link_facebook"
-                      aria-disabled="true"
-                      title={t.findLinkPending}
-                      className="px-3 py-2 border border-neutral-900 text-neutral-500 flex items-center gap-2 text-[10px] font-mono uppercase opacity-75 cursor-not-allowed"
-                    >
-                      <FacebookIcon size={14} />
-                      <span>Facebook</span>
-                    </span>
-                  )}
-
-                  {CONTACT_CONFIG.instagramUrl ? (
-                    <a
-                      id="findus_link_instagram"
-                      href={CONTACT_CONFIG.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Barrel 37 Bar and Kitchen Instagram"
-                      className="px-3 py-2 border border-neutral-800 hover:border-gold text-neutral-300 hover:text-gold transition-colors flex items-center gap-2 text-[10px] font-mono uppercase"
-                    >
-                      <InstagramIcon size={14} />
-                      <span>Instagram</span>
-                    </a>
-                  ) : (
-                    <span
-                      id="findus_link_instagram"
-                      aria-disabled="true"
-                      title={t.findLinkPending}
-                      className="px-3 py-2 border border-neutral-900 text-neutral-500 flex items-center gap-2 text-[10px] font-mono uppercase opacity-75 cursor-not-allowed"
-                    >
-                      <InstagramIcon size={14} />
-                      <span>Instagram</span>
-                    </span>
-                  )}
-                </div>
               </div>
             </div>
           </div>
@@ -283,12 +186,122 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
               href={CONTACT_CONFIG.mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 px-6 py-4 bg-transparent hover:bg-neutral-900 border border-neutral-800 hover:border-gold text-neutral-300 hover:text-gold text-[10px] font-mono uppercase tracking-[0.2em] transition-all cursor-pointer text-center focus:outline-none flex justify-center items-center gap-2 group"
+              className="mt-4 px-6 py-4 bg-transparent hover:bg-neutral-900 border border-neutral-800 hover:border-gold text-neutral-300 hover:text-gold text-[10px] font-mono uppercase tracking-[0.2em] transition-all cursor-pointer text-center flex justify-center items-center gap-2 group focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               <MapPin size={12} />
               <span>
                 {language === 'pl' ? 'Otwórz nawigację w Google Maps' : 'Open Directions in Google Maps'}
               </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Dedicated Follow Barrel 37 & Google Reviews Area */}
+        <div className="mt-14 pt-12 border-t border-neutral-900">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gold block">
+                {t.followUsLabel}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-serif text-cream tracking-tight">
+                {t.followHeading}
+              </h3>
+            </div>
+            <p className="text-xs md:text-sm text-neutral-400 font-sans max-w-md">
+              {t.followSubtext}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Facebook Card */}
+            <a
+              id="findus_link_facebook"
+              href={CONTACT_CONFIG.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.facebookDesc}`}
+              className="group border border-neutral-900 bg-[#070707] hover:border-[#1877F2]/60 hover:bg-[#0c0c0c] p-5 transition-all duration-300 flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#1877F2] focus-visible:outline-offset-2"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-11 h-11 bg-neutral-950 border border-neutral-800 group-hover:border-[#1877F2]/60 group-hover:bg-[#1877F2]/10 flex items-center justify-center text-gold group-hover:text-[#1877F2] shrink-0 transition-colors duration-300">
+                  <Facebook size={18} />
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-serif text-lg text-cream group-hover:text-[#1877F2] transition-colors duration-300">
+                    {t.facebookLabel}
+                  </span>
+                  <span className="block text-xs text-neutral-400 font-sans truncate">
+                    {t.facebookDesc}
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={16}
+                className="text-neutral-600 group-hover:text-[#1877F2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0"
+              />
+            </a>
+
+            {/* Instagram Card */}
+            <a
+              id="findus_link_instagram"
+              href={CONTACT_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.instagramDesc}`}
+              className="group border border-neutral-900 bg-[#070707] hover:border-[#E4405F]/60 hover:bg-[#0c0c0c] p-5 transition-all duration-300 flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#E4405F] focus-visible:outline-offset-2"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-11 h-11 bg-neutral-950 border border-neutral-800 group-hover:border-[#E4405F]/60 group-hover:bg-[#E4405F]/10 flex items-center justify-center text-gold group-hover:text-[#E4405F] shrink-0 transition-colors duration-300">
+                  <Instagram size={18} />
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-serif text-lg text-cream group-hover:text-[#E4405F] transition-colors duration-300">
+                    {t.instagramLabel}
+                  </span>
+                  <span className="block text-xs text-neutral-400 font-sans truncate">
+                    {t.instagramDesc}
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={16}
+                className="text-neutral-600 group-hover:text-[#E4405F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0"
+              />
+            </a>
+
+            {/* Google Reviews Card (Stronger visual emphasis) */}
+            <a
+              id="findus_link_google_reviews"
+              href={CONTACT_CONFIG.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.googleReviewsLabel}`}
+              className="group border border-gold/40 bg-[#0d0b08] hover:border-gold hover:bg-[#14110c] p-5 transition-all duration-300 flex items-center justify-between gap-4 gold-glow focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-11 h-11 bg-black border border-gold/40 group-hover:border-gold flex items-center justify-center shrink-0 transition-colors">
+                  <GoogleMarkIcon size={19} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-serif text-lg text-cream group-hover:text-gold transition-colors">
+                      {t.googleReviewsLabel}
+                    </span>
+                    <div className="flex items-center gap-0.5" aria-hidden="true">
+                      {[0, 1, 2, 3, 4].map((idx) => (
+                        <Star key={idx} size={10} className="fill-gold text-gold" />
+                      ))}
+                    </div>
+                  </div>
+                  <span className="block text-xs text-neutral-300 font-sans truncate">
+                    {t.googleReviewsDesc}
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={16}
+                className="text-gold/80 group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+              />
             </a>
           </div>
         </div>
