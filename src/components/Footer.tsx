@@ -1,6 +1,8 @@
+import { Facebook, Instagram, Star, MessageCircle } from 'lucide-react';
 import { ActivePage, Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { CONTACT_CONFIG } from '../data/contact';
+import { GoogleMarkIcon } from './GoogleMarkIcon';
 
 interface FooterProps {
   onNavigateHomeSection: (section: 'top' | 'menu' | 'find-us') => void;
@@ -21,7 +23,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
             id="footer_logo_btn"
             type="button"
             onClick={() => onNavigateHomeSection('top')}
-            className="flex flex-col items-start cursor-pointer group text-left self-start"
+            className="flex flex-col items-start cursor-pointer group text-left self-start focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-4"
           >
             <span className="text-xl font-serif tracking-[0.18em] font-bold text-cream group-hover:text-gold transition-colors">
               {CONTACT_CONFIG.shortBrand}
@@ -46,7 +48,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               id="footer_lnk_home"
               type="button"
               onClick={() => onNavigateHomeSection('top')}
-              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left"
+              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               {t.home}
             </button>
@@ -54,7 +56,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               id="footer_lnk_menu"
               type="button"
               onClick={() => onNavigateHomeSection('menu')}
-              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left"
+              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               {t.menu}
             </button>
@@ -62,7 +64,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               id="footer_lnk_findus"
               type="button"
               onClick={() => onNavigateHomeSection('find-us')}
-              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left"
+              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               {t.findUs}
             </button>
@@ -70,7 +72,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               id="footer_lnk_reservation"
               type="button"
               onClick={() => setActivePage('reservation')}
-              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left"
+              className="text-xs text-[#D0C9BC] hover:text-gold transition-colors font-sans cursor-pointer uppercase tracking-wider text-left focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               {t.bookTable}
             </button>
@@ -91,7 +93,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
             <p>
               <a
                 href={CONTACT_CONFIG.emailHref}
-                className="text-[11px] text-neutral-400 hover:text-gold transition-colors font-mono"
+                className="text-[11px] text-neutral-400 hover:text-gold transition-colors font-mono focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
               >
                 {CONTACT_CONFIG.email}
               </a>
@@ -99,45 +101,28 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
             <p>
               <a
                 href={CONTACT_CONFIG.phoneHref}
-                className="text-[11px] text-neutral-400 hover:text-gold transition-colors font-mono"
+                className="text-[11px] text-neutral-400 hover:text-gold transition-colors font-mono focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
               >
                 {CONTACT_CONFIG.phoneDisplay}
               </a>
             </p>
-            <div className="flex flex-wrap gap-3 pt-1 text-[10px] font-mono uppercase">
+            <div className="pt-1">
               <a
+                id="footer_link_whatsapp"
                 href={CONTACT_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold hover:underline"
+                aria-label={`${t.findWhatsappBtn} — ${CONTACT_CONFIG.phoneDisplay}`}
+                className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-gold hover:underline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
               >
-                WhatsApp
+                <MessageCircle size={12} />
+                <span>{t.findWhatsappBtn}</span>
               </a>
-              {CONTACT_CONFIG.facebookUrl && (
-                <a
-                  href={CONTACT_CONFIG.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-400 hover:text-gold"
-                >
-                  Facebook
-                </a>
-              )}
-              {CONTACT_CONFIG.instagramUrl && (
-                <a
-                  href={CONTACT_CONFIG.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-400 hover:text-gold"
-                >
-                  Instagram
-                </a>
-              )}
             </div>
           </div>
         </div>
 
-        {/* Hours */}
+        {/* Hours & Compact Social Links */}
         <div className="flex flex-col gap-4 col-span-1">
           <span className="text-[10px] text-neutral-500 uppercase tracking-[0.3em] font-mono">
             {t.openingHours}
@@ -151,6 +136,44 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
             <span className="block">
               {language === 'pl' ? 'Poniedziałek — Zamknięte' : 'Monday — Closed'}
             </span>
+          </div>
+
+          {/* Compact Social & Google Reviews Row */}
+          <div className="pt-3 border-t border-[#181818] flex flex-wrap items-center gap-2.5">
+            <a
+              id="footer_link_facebook"
+              href={CONTACT_CONFIG.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.facebookDesc}`}
+              className="w-9 h-9 border border-neutral-800 bg-neutral-950 hover:border-[#1877F2] hover:bg-[#1877F2]/10 text-neutral-300 hover:text-[#1877F2] transition-colors duration-300 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#1877F2] focus-visible:outline-offset-2"
+            >
+              <Facebook size={15} />
+            </a>
+
+            <a
+              id="footer_link_instagram"
+              href={CONTACT_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.instagramDesc}`}
+              className="w-9 h-9 border border-neutral-800 bg-neutral-950 hover:border-[#E4405F] hover:bg-[#E4405F]/10 text-neutral-300 hover:text-[#E4405F] transition-colors duration-300 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#E4405F] focus-visible:outline-offset-2"
+            >
+              <Instagram size={15} />
+            </a>
+
+            <a
+              id="footer_link_google_reviews"
+              href={CONTACT_CONFIG.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${CONTACT_CONFIG.businessName} — ${t.googleReviewsLabel}`}
+              className="h-9 px-3 border border-gold/40 bg-[#0d0b08] hover:border-gold text-cream hover:text-gold transition-colors inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+            >
+              <GoogleMarkIcon size={13} />
+              <Star size={11} className="fill-gold text-gold" aria-hidden="true" />
+              <span>{t.googleReviewsShort}</span>
+            </a>
           </div>
         </div>
       </div>
