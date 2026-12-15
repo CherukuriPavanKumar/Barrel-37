@@ -1,9 +1,10 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { Calendar, Users, Clock, Mail, Phone, User, CheckCircle, Info } from 'lucide-react';
+import { Calendar, Users, Clock, Mail, Phone, User, CheckCircle, Info, MessageCircle, RefreshCw } from 'lucide-react';
 import { Reservation, Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { ApiService } from '../services/api';
+import { CONTACT_CONFIG, buildReservationWhatsAppUrl } from '../data/contact';
+import { ApiService, ReservationNotificationStatus } from '../services/api';
 
 interface ReservationSectionProps {
   language: Language;
@@ -23,7 +24,10 @@ export default function ReservationSection({ language }: ReservationSectionProps
   });
 
   const [loading, setLoading] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [onlineSaveFailed, setOnlineSaveFailed] = useState(false);
   const [confirmedReservation, setConfirmedReservation] = useState<Reservation | null>(null);
+  const [notifications, setNotifications] = useState<ReservationNotificationStatus | null>(null);
 
   // Default fine dining times
   const timeSlots = [
@@ -39,27 +43,44 @@ export default function ReservationSection({ language }: ReservationSectionProps
     }));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.email || !formData.phone || !formData.date) {
+  const submitReservation = async () => {
+    if (loading) return;
+
+    setValidationError(null);
+
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.date) {
+      setValidationError(
+        language === 'pl'
+          ? 'Prosimy uzupełnić wszystkie wymagane pola.'
+          : 'Please complete all required reservation fields.'
+      );
       return;
     }
 
     setLoading(true);
+    setOnlineSaveFailed(false);
 
     try {
-      const reservation = await ApiService.createReservation(formData);
-      setConfirmedReservation(reservation);
-    } catch (error) {
-      console.error(error);
-      // In a real app, show error state here.
+      const result = await ApiService.createReservation(formData, language);
+      setConfirmedReservation(result.reservation);
+      setNotifications(result.notifications);
+    } catch {
+      setOnlineSaveFailed(true);
     } finally {
       setLoading(false);
     }
   };
 
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    await submitReservation();
+  };
+
   const resetForm = () => {
     setConfirmedReservation(null);
+    setNotifications(null);
+    setValidationError(null);
+    setOnlineSaveFailed(false);
     setFormData({
       fullName: '',
       email: '',
@@ -240,14 +261,76 @@ export default function ReservationSection({ language }: ReservationSectionProps
                 </p>
               </div>
 
+              {/* Validation Message */}
+              {validationError && (
+                <div
+                  role="alert"
+                  className="p-4 bg-neutral-950 border border-gold/40 text-cream text-xs font-sans flex items-start gap-2.5"
+                >
+                  <Info size={16} className="text-gold shrink-0 mt-0.5" />
+                  <p className="leading-relaxed">{validationError}</p>
+                </div>
+              )}
+
+              {/* Calm Gold/Dark Fallback Panel when DB insertion fails */}
+              {onlineSaveFailed && (
+                <div
+                  role="region"
+                  aria-label={t.resFallbackHeading}
+                  className="p-5 md:p-6 bg-[#0d0b08] border border-gold/40 space-y-4 gold-glow"
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg md:text-xl font-serif text-cream">
+                      {t.resFallbackHeading}
+                    </h3>
+                    <p className="text-xs text-neutral-300 font-sans leading-relaxed">
+                      {t.resFallbackDesc}
+                    </p>
+                  </div>
+
+                  <a
+                    id="res_fallback_whatsapp_btn"
+                    href={buildReservationWhatsAppUrl(formData, language)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-4 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-xs font-mono uppercase tracking-[0.18em] font-bold transition-colors flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#25D366] focus-visible:outline-offset-2"
+                  >
+                    <MessageCircle size={17} />
+                    <span>{t.resWhatsappSendBtn}</span>
+                  </a>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      id="res_fallback_retry_btn"
+                      type="button"
+                      disabled={loading}
+                      onClick={submitReservation}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-gold hover:text-cream transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <RefreshCw size={12} />
+                      <span>{t.resFallbackRetryBtn}</span>
+                    </button>
+
+                    <a
+                      href={CONTACT_CONFIG.phoneHref}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-400 hover:text-gold transition-colors"
+                    >
+                      <Phone size={12} />
+                      <span>{CONTACT_CONFIG.phoneDisplay}</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {/* Submit CTA */}
               <div className="pt-2">
                 <button
                   id="res_submit_btn"
                   type="submit"
-                  className="w-full py-5 bg-gold hover:bg-gold-dark text-black text-xs uppercase tracking-[0.3em] font-bold transition-all cursor-pointer rounded-none"
+                  disabled={loading}
+                  className="w-full py-5 bg-gold hover:bg-gold-dark disabled:opacity-50 disabled:cursor-not-allowed text-black text-xs uppercase tracking-[0.3em] font-bold transition-all cursor-pointer rounded-none"
                 >
-                  {t.resBtnSubmit}
+                  {loading ? t.resTransmitting : t.resBtnSubmit}
                 </button>
               </div>
 
@@ -270,7 +353,7 @@ export default function ReservationSection({ language }: ReservationSectionProps
                 <CheckCircle size={32} />
               </motion.div>
 
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -278,6 +361,9 @@ export default function ReservationSection({ language }: ReservationSectionProps
               >
                 <span className="text-[10px] font-mono text-gold tracking-[0.3em] uppercase">{t.resSuccessPre}</span>
                 <h2 className="text-2xl md:text-4xl font-serif text-cream">{t.resSuccessTitle}</h2>
+                <p className="text-xs text-neutral-400 font-sans max-w-md mx-auto mt-1 leading-relaxed">
+                  {t.resSuccessSub}
+                </p>
               </motion.div>
 
               <div className="h-[1px] bg-neutral-950 w-full my-4"></div>
@@ -345,10 +431,41 @@ export default function ReservationSection({ language }: ReservationSectionProps
                 
               </div>
 
-              <div className="text-[10px] text-neutral-500 font-sans max-w-sm">
-                {language === 'pl'
-                  ? `Potwierdzenie zostało zapisane dla adresu: ${confirmedReservation.email}. W sprawie modyfikacji lub anulowania rezerwacji prosimy o kontakt pod numerem +48 500 458 966.`
-                  : `Reservation details recorded for ${confirmedReservation.email}. For modifications or cancellation, please contact us at +48 500 458 966.`}
+              {/* WhatsApp Notification CTA */}
+              <div className="w-full max-w-md space-y-3 pt-2">
+                <p className="text-xs text-neutral-300 font-sans leading-relaxed">
+                  {t.resWhatsappInstruction}
+                </p>
+
+                <a
+                  id="res_whatsapp_send_btn"
+                  href={buildReservationWhatsAppUrl(confirmedReservation, language)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-xs font-mono uppercase tracking-[0.18em] font-bold transition-colors flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#25D366] focus-visible:outline-offset-2"
+                >
+                  <MessageCircle size={17} />
+                  <span>{t.resWhatsappSendBtn}</span>
+                </a>
+
+                <p className="text-[10px] text-neutral-500 font-sans leading-relaxed">
+                  {t.resWhatsappOptionalNote}
+                </p>
+              </div>
+
+              <div className="text-[11px] text-neutral-400 font-sans max-w-md leading-relaxed space-y-1.5">
+                {notifications?.customerEmailSent && (
+                  <p>
+                    {language === 'pl'
+                      ? `Wysłaliśmy również potwierdzenie przyjęcia zgłoszenia na adres: ${confirmedReservation.email}.`
+                      : `We have also sent an acknowledgement email to ${confirmedReservation.email}.`}
+                  </p>
+                )}
+                <p className="text-[10px] text-neutral-500">
+                  {language === 'pl'
+                    ? `W razie pytań lub zmian skontaktuj się z nami pod numerem ${CONTACT_CONFIG.phoneDisplay}.`
+                    : `For questions or modifications, contact us at ${CONTACT_CONFIG.phoneDisplay}.`}
+                </p>
               </div>
 
               {/* Return shortcut */}

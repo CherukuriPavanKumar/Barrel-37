@@ -112,7 +112,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
                 href={CONTACT_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${t.findWhatsappBtn} — ${CONTACT_CONFIG.phoneDisplay}`}
+                aria-label={`${t.findWhatsappBtn} - ${CONTACT_CONFIG.phoneDisplay}`}
                 className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-gold hover:underline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
               >
                 <MessageCircle size={12} />
@@ -128,13 +128,13 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
             {t.openingHours}
           </span>
           <p className="text-xs text-neutral-300 font-sans leading-relaxed">
-            {language === 'pl' ? 'Wtorek — Niedziela' : 'Tuesday — Sunday'}
+            {language === 'pl' ? 'Wtorek - Niedziela' : 'Tuesday - Sunday'}
             <br />
-            12:00 — 00:00
+            12:00 - 00:00
           </p>
           <div className="pt-2 border-t border-[#181818] text-[10px] text-neutral-500">
             <span className="block">
-              {language === 'pl' ? 'Poniedziałek — Zamknięte' : 'Monday — Closed'}
+              {language === 'pl' ? 'Poniedziałek: Zamknięte' : 'Monday: Closed'}
             </span>
           </div>
 
@@ -145,7 +145,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               href={CONTACT_CONFIG.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.facebookDesc}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.facebookDesc}`}
               className="w-9 h-9 border border-neutral-800 bg-neutral-950 hover:border-[#1877F2] hover:bg-[#1877F2]/10 text-neutral-300 hover:text-[#1877F2] transition-colors duration-300 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#1877F2] focus-visible:outline-offset-2"
             >
               <Facebook size={15} />
@@ -156,7 +156,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               href={CONTACT_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.instagramDesc}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.instagramDesc}`}
               className="w-9 h-9 border border-neutral-800 bg-neutral-950 hover:border-[#E4405F] hover:bg-[#E4405F]/10 text-neutral-300 hover:text-[#E4405F] transition-colors duration-300 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#E4405F] focus-visible:outline-offset-2"
             >
               <Instagram size={15} />
@@ -167,7 +167,7 @@ export default function Footer({ onNavigateHomeSection, setActivePage, language 
               href={CONTACT_CONFIG.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.googleReviewsLabel}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.googleReviewsLabel}`}
               className="h-9 px-3 border border-gold/40 bg-[#0d0b08] hover:border-gold text-cream hover:text-gold transition-colors inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               <GoogleMarkIcon size={13} />

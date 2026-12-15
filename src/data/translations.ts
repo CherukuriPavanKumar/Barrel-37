@@ -104,6 +104,12 @@ export interface TranslationDict {
   resCode: string;
   resSpecialDirective: string;
   resBackBtn: string;
+  resWhatsappSendBtn: string;
+  resWhatsappInstruction: string;
+  resWhatsappOptionalNote: string;
+  resFallbackHeading: string;
+  resFallbackDesc: string;
+  resFallbackRetryBtn: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -137,7 +143,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     findAddressLbl: 'Address',
     findAddressVal: 'ul. Józefa Dietla 37, 31-062 Kraków',
     findHoursLbl: 'Opening Hours',
-    findHoursMonThu: 'Monday — Closed',
+    findHoursMonThu: 'Monday: Closed',
     findHoursFriSat: 'Tuesday – Sunday · 12:00 – 00:00',
     findReservationsLbl: 'Phone / WhatsApp',
     findReservationsVal: '+48 500 458 966',
@@ -176,12 +182,13 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resLabelRequests: 'Special Requests',
     resRequestsPlaceholder: 'Dietary preferences, seating request...',
     resRequiredNotice: '* Required fields. We will confirm via phone or WhatsApp.',
-    resBtnSubmit: 'Confirm Reservation',
+    resBtnSubmit: 'Send Reservation Request',
     resOrCall: 'Or call us:',
 
-    resSuccessTitle: 'Table Reserved',
-    resSuccessSub: 'Your reservation at Barrel 37 Bar and Kitchen (ul. Józefa Dietla 37, Kraków) is recorded.',
-    resSuccessCode: 'Booking Code',
+    resSuccessTitle: 'Your reservation request has been received',
+    resSuccessSub:
+      'Your details are saved. Send your request to our team on WhatsApp so they can review and respond.',
+    resSuccessCode: 'Request Reference',
     resSuccessName: 'Name',
     resSuccessPhone: 'Phone',
     resSuccessGuests: 'Guests',
@@ -199,11 +206,21 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resGuestsUnit: 'Guest',
     resGuestsUnitPlural: 'Guests',
     resPlaceholderRequests: 'Dietary preferences, seating request...',
-    resNotice: 'Reservations are held for 15 minutes past the scheduled arrival time.',
-    resSuccessPre: 'Reservation Confirmed',
-    resCode: 'Confirmation Code',
+    resNotice:
+      'Our team will review your request and confirm availability. Reservations are held for 15 minutes past the scheduled arrival time.',
+    resSuccessPre: 'Request Received',
+    resCode: 'Request Reference',
     resSpecialDirective: 'Special Requests',
     resBackBtn: 'Reserve Another Table',
+    resWhatsappSendBtn: 'Continue with WhatsApp',
+    resWhatsappInstruction:
+      'Your details are saved. Send your request to our team on WhatsApp so they can review and respond.',
+    resWhatsappOptionalNote:
+      'Opening WhatsApp prepares your complete request so you only need to press Send. You may also wait for our team to review your saved request without WhatsApp.',
+    resFallbackHeading: "Let's complete your reservation",
+    resFallbackDesc:
+      'Online saving is temporarily unavailable, so your request has not been stored in our website database. Your details are ready below: send your reservation request directly to our team on WhatsApp and our team will get back to you.',
+    resFallbackRetryBtn: 'Retry online submission',
   },
   pl: {
     home: 'Start',
@@ -235,7 +252,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     findAddressLbl: 'Adres',
     findAddressVal: 'ul. Józefa Dietla 37, 31-062 Kraków',
     findHoursLbl: 'Godziny Otwarcia',
-    findHoursMonThu: 'Poniedziałek — Zamknięte',
+    findHoursMonThu: 'Poniedziałek: Zamknięte',
     findHoursFriSat: 'Wtorek – Niedziela · 12:00 – 00:00',
     findReservationsLbl: 'Telefon / WhatsApp',
     findReservationsVal: '+48 500 458 966',
@@ -274,12 +291,13 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resLabelRequests: 'Specjalne Życzenia',
     resRequestsPlaceholder: 'Preferencje żywieniowe, wybór stolika...',
     resRequiredNotice: '* Pola wymagane. Rezerwację potwierdzimy telefonicznie lub przez WhatsApp.',
-    resBtnSubmit: 'Potwierdź Rezerwację',
+    resBtnSubmit: 'Wyślij prośbę o rezerwację',
     resOrCall: 'Lub zadzwoń:',
 
-    resSuccessTitle: 'Stolik Zarezerwowany',
-    resSuccessSub: 'Twoja rezerwacja w Barrel 37 Bar and Kitchen (ul. Józefa Dietla 37, Kraków) została zapisana.',
-    resSuccessCode: 'Kod Rezerwacji',
+    resSuccessTitle: 'Twoja prośba o rezerwację została otrzymana',
+    resSuccessSub:
+      'Twoje dane zostały zapisane w systemie. Wyślij prośbę do naszego zespołu przez WhatsApp, abyśmy mogli ją rozpatrzyć i odpowiedzieć.',
+    resSuccessCode: 'Numer Zgłoszenia',
     resSuccessName: 'Nazwisko',
     resSuccessPhone: 'Telefon',
     resSuccessGuests: 'Liczba Osób',
@@ -297,10 +315,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resGuestsUnit: 'Osoba',
     resGuestsUnitPlural: 'Osób',
     resPlaceholderRequests: 'Preferencje żywieniowe, wybór stolika...',
-    resNotice: 'Rezerwacje utrzymujemy przez 15 minut od wyznaczonej godziny.',
-    resSuccessPre: 'Potwierdzenie Rezerwacji',
-    resCode: 'Kod Rezerwacji',
+    resNotice:
+      'Nasz zespół sprawdzi Twoją prośbę i potwierdzi dostępność. Rezerwacje utrzymujemy przez 15 minut od wyznaczonej godziny.',
+    resSuccessPre: 'Zgłoszenie Zapisane',
+    resCode: 'Numer Zgłoszenia',
     resSpecialDirective: 'Specjalne Życzenia',
     resBackBtn: 'Zarezerwuj Kolejny Stolik',
+    resWhatsappSendBtn: 'Kontynuuj przez WhatsApp',
+    resWhatsappInstruction:
+      'Twoje dane zostały zapisane. Wyślij prośbę do naszego zespołu przez WhatsApp, abyśmy mogli ją rozpatrzyć i odpowiedzieć.',
+    resWhatsappOptionalNote:
+      'Otwarcie WhatsApp przygotuje pełną wiadomość. Wystarczy nacisnąć Wyślij. Możesz też poczekać na kontakt zespołu bez korzystania z WhatsApp.',
+    resFallbackHeading: 'Dokończ swoją rezerwację',
+    resFallbackDesc:
+      'Zapis online jest chwilowo niedostępny, dlatego zgłoszenie nie zostało zapisane w bazie strony. Twoje dane są gotowe poniżej: wyślij prośbę o rezerwację bezpośrednio przez WhatsApp, a nasz zespół wkrótce się z Tobą skontaktuje.',
+    resFallbackRetryBtn: 'Spróbuj ponownie zapisać online',
   },
 };
