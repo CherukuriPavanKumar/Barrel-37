@@ -105,6 +105,8 @@ export interface TranslationDict {
   resSpecialDirective: string;
   resBackBtn: string;
   resWhatsappSendBtn: string;
+  resEmailSendBtn: string;
+  resChooseContactHeading: string;
   resWhatsappInstruction: string;
   resWhatsappOptionalNote: string;
   resFallbackHeading: string;
@@ -187,7 +189,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
 
     resSuccessTitle: 'Your reservation request has been received',
     resSuccessSub:
-      'Your details are saved. Send your request to our team on WhatsApp so they can review and respond.',
+      'Your details are saved. Choose how to send your request to our team so they can review and respond.',
     resSuccessCode: 'Request Reference',
     resSuccessName: 'Name',
     resSuccessPhone: 'Phone',
@@ -213,13 +215,15 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resSpecialDirective: 'Special Requests',
     resBackBtn: 'Reserve Another Table',
     resWhatsappSendBtn: 'Continue with WhatsApp',
+    resEmailSendBtn: 'Send via Email',
+    resChooseContactHeading: 'Choose how to contact us',
     resWhatsappInstruction:
-      'Your details are saved. Send your request to our team on WhatsApp so they can review and respond.',
+      'Your details are saved. Choose either WhatsApp or Email below to send your request to our team.',
     resWhatsappOptionalNote:
-      'Opening WhatsApp prepares your complete request so you only need to press Send. You may also wait for our team to review your saved request without WhatsApp.',
+      'Selecting WhatsApp or Email opens a prefilled draft so you only need to press Send. You may also wait for our team to review your saved request.',
     resFallbackHeading: "Let's complete your reservation",
     resFallbackDesc:
-      'Online saving is temporarily unavailable, so your request has not been stored in our website database. Your details are ready below: send your reservation request directly to our team on WhatsApp and our team will get back to you.',
+      'Online saving is temporarily unavailable, so your request has not been stored in our website database. Your details are ready below: send your reservation request directly via WhatsApp or Email and our team will get back to you.',
     resFallbackRetryBtn: 'Retry online submission',
   },
   pl: {
@@ -296,7 +300,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
 
     resSuccessTitle: 'Twoja prośba o rezerwację została otrzymana',
     resSuccessSub:
-      'Twoje dane zostały zapisane w systemie. Wyślij prośbę do naszego zespołu przez WhatsApp, abyśmy mogli ją rozpatrzyć i odpowiedzieć.',
+      'Twoje dane zostały zapisane w systemie. Wybierz sposób wysłania prośby do naszego zespołu, abyśmy mogli ją rozpatrzyć i odpowiedzieć.',
     resSuccessCode: 'Numer Zgłoszenia',
     resSuccessName: 'Nazwisko',
     resSuccessPhone: 'Telefon',
@@ -322,13 +326,15 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     resSpecialDirective: 'Specjalne Życzenia',
     resBackBtn: 'Zarezerwuj Kolejny Stolik',
     resWhatsappSendBtn: 'Kontynuuj przez WhatsApp',
+    resEmailSendBtn: 'Wyślij przez E-mail',
+    resChooseContactHeading: 'Wybierz sposób kontaktu',
     resWhatsappInstruction:
-      'Twoje dane zostały zapisane. Wyślij prośbę do naszego zespołu przez WhatsApp, abyśmy mogli ją rozpatrzyć i odpowiedzieć.',
+      'Twoje dane zostały zapisane. Wybierz WhatsApp lub E-mail poniżej, aby wysłać prośbę do naszego zespołu.',
     resWhatsappOptionalNote:
-      'Otwarcie WhatsApp przygotuje pełną wiadomość. Wystarczy nacisnąć Wyślij. Możesz też poczekać na kontakt zespołu bez korzystania z WhatsApp.',
+      'Wybranie WhatsApp lub E-mail otworzy gotową wiadomość, wystarczy nacisnąć Wyślij. Możesz też poczekać na kontakt zespołu.',
     resFallbackHeading: 'Dokończ swoją rezerwację',
     resFallbackDesc:
-      'Zapis online jest chwilowo niedostępny, dlatego zgłoszenie nie zostało zapisane w bazie strony. Twoje dane są gotowe poniżej: wyślij prośbę o rezerwację bezpośrednio przez WhatsApp, a nasz zespół wkrótce się z Tobą skontaktuje.',
+      'Zapis online jest chwilowo niedostępny, dlatego zgłoszenie nie zostało zapisane w bazie strony. Twoje dane są gotowe poniżej: wyślij prośbę bezpośrednio przez WhatsApp lub E-mail, a nasz zespół wkrótce się z Tobą skontaktuje.',
     resFallbackRetryBtn: 'Spróbuj ponownie zapisać online',
   },
 };

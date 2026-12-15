@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Calendar, Users, Clock, Mail, Phone, User, CheckCircle, Info, MessageCircle, RefreshCw } from 'lucide-react';
 import { Reservation, Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { CONTACT_CONFIG, buildReservationWhatsAppUrl } from '../data/contact';
+import { CONTACT_CONFIG, WhatsAppReservationInput, buildReservationEmailUrl, buildReservationWhatsAppUrl } from '../data/contact';
 import { ApiService, ReservationNotificationStatus } from '../services/api';
 
 interface ReservationSectionProps {
@@ -42,6 +42,35 @@ export default function ReservationSection({ language }: ReservationSectionProps
       [name]: name === 'guests' ? parseInt(value) || 2 : value
     }));
   };
+
+  const renderContactActions = (reservationData: WhatsAppReservationInput, idPrefix: string) => (
+    <div className="space-y-3">
+      <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-gold">
+        {t.resChooseContactHeading}
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          id={`${idPrefix}_whatsapp_btn`}
+          href={buildReservationWhatsAppUrl(reservationData, language)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-[11px] font-mono uppercase tracking-[0.14em] font-bold transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-[#25D366] focus-visible:outline-offset-2"
+        >
+          <MessageCircle size={16} />
+          <span>{t.resWhatsappSendBtn}</span>
+        </a>
+
+        <a
+          id={`${idPrefix}_email_btn`}
+          href={buildReservationEmailUrl(reservationData, language)}
+          className="w-full py-3.5 px-4 border border-gold/50 bg-[#12100c] hover:border-gold hover:bg-gold hover:text-black text-cream text-[11px] font-mono uppercase tracking-[0.14em] font-bold transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+        >
+          <Mail size={16} />
+          <span>{t.resEmailSendBtn}</span>
+        </a>
+      </div>
+    </div>
+  );
 
   const submitReservation = async () => {
     if (loading) return;
@@ -288,16 +317,7 @@ export default function ReservationSection({ language }: ReservationSectionProps
                     </p>
                   </div>
 
-                  <a
-                    id="res_fallback_whatsapp_btn"
-                    href={buildReservationWhatsAppUrl(formData, language)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-4 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-xs font-mono uppercase tracking-[0.18em] font-bold transition-colors flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#25D366] focus-visible:outline-offset-2"
-                  >
-                    <MessageCircle size={17} />
-                    <span>{t.resWhatsappSendBtn}</span>
-                  </a>
+                  {renderContactActions(formData, 'res_fallback')}
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
@@ -431,22 +451,13 @@ export default function ReservationSection({ language }: ReservationSectionProps
                 
               </div>
 
-              {/* WhatsApp Notification CTA */}
-              <div className="w-full max-w-md space-y-3 pt-2">
+              {/* WhatsApp & Email Contact Options */}
+              <div className="w-full max-w-lg space-y-3 pt-2">
                 <p className="text-xs text-neutral-300 font-sans leading-relaxed">
                   {t.resWhatsappInstruction}
                 </p>
 
-                <a
-                  id="res_whatsapp_send_btn"
-                  href={buildReservationWhatsAppUrl(confirmedReservation, language)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-xs font-mono uppercase tracking-[0.18em] font-bold transition-colors flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#25D366] focus-visible:outline-offset-2"
-                >
-                  <MessageCircle size={17} />
-                  <span>{t.resWhatsappSendBtn}</span>
-                </a>
+                {renderContactActions(confirmedReservation, 'res_success')}
 
                 <p className="text-[10px] text-neutral-500 font-sans leading-relaxed">
                   {t.resWhatsappOptionalNote}
