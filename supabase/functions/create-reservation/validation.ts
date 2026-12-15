@@ -71,7 +71,7 @@ export function validateReservationPayload(
   const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
   const date = typeof body.date === 'string' ? body.date.trim() : '';
   const time = typeof body.time === 'string' ? body.time.trim() : '';
-  const guestsRaw = typeof body.guests === 'number' ? body.guests : Number(body.guests);
+  const guestsRaw = body.guests;
   const specialRequestsRaw =
     typeof body.specialRequests === 'string' ? body.specialRequests.trim() : '';
   const language: SupportedLanguage = body.language === 'en' ? 'en' : 'pl';
@@ -100,8 +100,8 @@ export function validateReservationPayload(
     return { ok: false, error: 'Selected time slot is not available.' };
   }
 
-  if (!Number.isInteger(guestsRaw) || guestsRaw < 1 || guestsRaw > 12) {
-    return { ok: false, error: 'Guest count must be an integer between 1 and 12.' };
+  if (typeof guestsRaw !== 'number' || !Number.isInteger(guestsRaw) || guestsRaw < 1 || guestsRaw > 40) {
+    return { ok: false, error: 'Guest count must be an integer between 1 and 40.' };
   }
 
   if (specialRequestsRaw.length > 1000) {

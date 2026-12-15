@@ -10,6 +10,10 @@ interface ReservationSectionProps {
   language: Language;
 }
 
+const MIN_GUESTS = 1;
+const MAX_GUESTS = 40;
+const GUEST_OPTIONS = Array.from({ length: MAX_GUESTS }, (_, i) => i + 1);
+
 export default function ReservationSection({ language }: ReservationSectionProps) {
   const t = TRANSLATIONS[language];
 
@@ -39,7 +43,7 @@ export default function ReservationSection({ language }: ReservationSectionProps
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: name === 'guests' ? parseInt(value) || 2 : value
+      [name]: name === 'guests' ? Number(value) : value
     }));
   };
 
@@ -82,6 +86,15 @@ export default function ReservationSection({ language }: ReservationSectionProps
         language === 'pl'
           ? 'Prosimy uzupełnić wszystkie wymagane pola.'
           : 'Please complete all required reservation fields.'
+      );
+      return;
+    }
+
+    if (!Number.isInteger(formData.guests) || formData.guests < MIN_GUESTS || formData.guests > MAX_GUESTS) {
+      setValidationError(
+        language === 'pl'
+          ? 'Liczba gości musi być liczbą całkowitą od 1 do 40.'
+          : 'Number of guests must be a whole number between 1 and 40.'
       );
       return;
     }
@@ -205,7 +218,7 @@ export default function ReservationSection({ language }: ReservationSectionProps
                     onChange={handleChange}
                     className="w-full bg-[#030303] border border-neutral-900 px-4 py-3.5 text-sm text-cream font-sans focus:outline-none focus:border-gold transition-colors block rounded-none cursor-pointer"
                   >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => (
+                    {GUEST_OPTIONS.map(n => (
                       <option key={n} value={n}>
                         {n} {n === 1 ? t.resGuestsUnit : t.resGuestsUnitPlural}
                       </option>
