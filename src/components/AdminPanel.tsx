@@ -40,9 +40,23 @@ export default function AdminPanel({
   onDeleteMenuItem,
   onResetMenu
 }: AdminPanelProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return localStorage.getItem('barrel37_admin_auth') === 'true';
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(true);
+
+  useEffect(() => {
+    let active = true;
+    ApiService.checkAuth().then((hasSession) => {
+      if (!active) return;
+      setIsAuthenticated(hasSession);
+      if (!hasSession) {
+        localStorage.removeItem('barrel37_admin_auth');
+      }
+      setIsCheckingAuth(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -98,20 +112,34 @@ export default function AdminPanel({
     if (isAuthenticated && activeTab === 'reservations') {
       const fetchRes = async () => {
         setIsLoadingReservations(true);
-        const data = await ApiService.getReservations();
-        setReservations(data);
-        setIsLoadingReservations(false);
+        try {
+          const data = await ApiService.getReservations();
+          setReservations(data);
+        } catch {
+          triggerNotification(
+            'error',
+            language === 'pl'
+              ? 'Nie udało się pobrać rezerwacji z bazy Supabase.'
+              : 'Unable to load reservations from Supabase.'
+          );
+        } finally {
+          setIsLoadingReservations(false);
+        }
       };
       fetchRes();
     }
-  }, [isAuthenticated, activeTab]);
+  }, [isAuthenticated, activeTab, language]);
 
   const handleDeleteReservation = async (id?: string) => {
     if (!id) return;
     if (window.confirm(language === 'pl' ? 'Czy na pewno chcesz usunąć tę rezerwację?' : 'Are you sure you want to remove this reservation?')) {
-      setReservations(reservations.filter(r => r.id !== id && r.confirmationCode !== id));
-      await ApiService.deleteReservation(id);
-      triggerNotification('success', language === 'pl' ? 'Rezerwacja usunięta.' : 'Reservation removed securely.');
+      try {
+        await ApiService.deleteReservation(id);
+        setReservations(reservations.filter(r => r.id !== id && r.confirmationCode !== id));
+        triggerNotification('success', language === 'pl' ? 'Rezerwacja usunięta.' : 'Reservation removed securely.');
+      } catch {
+        triggerNotification('error', language === 'pl' ? 'Nie udało się usunąć rezerwacji.' : 'Failed to remove reservation.');
+      }
     }
   };
 
@@ -209,7 +237,11 @@ export default function AdminPanel({
           <div className="h-[1px] bg-neutral-900 w-24 my-1"></div>
         </div>
 
-        {!isAuthenticated ? (
+        {isCheckingAuth ? (
+          <div className="max-w-md mx-auto py-16 text-center text-xs font-mono uppercase tracking-widest text-neutral-500">
+            {language === 'pl' ? 'Sprawdzanie sesji...' : 'Verifying session...'}
+          </div>
+        ) : !isAuthenticated ? (
           /* ================= LOGIN DIALOG ================= */
           <div className="max-w-md mx-auto">
             <motion.div 
@@ -255,7 +287,7 @@ export default function AdminPanel({
                       required
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="admin"
+                      placeholder="admin@barrel37.com"
                       className="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-neutral-800 focus:border-gold focus:outline-none text-xs text-[#F4F0EA] font-sans transition-all placeholder:text-neutral-700"
                     />
                   </div>
@@ -294,13 +326,9 @@ export default function AdminPanel({
                 </button>
               </form>
 
-              {/* Informative credentials reminder so user is never locked out */}
               <div className="mt-8 pt-6 border-t border-neutral-900 flex flex-col gap-1 text-center">
                 <span className="text-[9px] font-mono text-neutral-600 uppercase tracking-widest">
-                  {language === 'pl' ? 'Wersja demonstracyjna krypty' : 'Demostration Mode Credentials'}
-                </span>
-                <span className="text-[11px] font-mono text-gold/60 mt-0.5">
-                  admin / barrel37
+                  {language === 'pl' ? 'Wymagane konto Supabase Auth' : 'Supabase Auth Account Required'}
                 </span>
               </div>
 
@@ -693,10 +721,21 @@ export default function AdminPanel({
                   <button
                     onClick={() => {
                       setIsLoadingReservations(true);
-                      ApiService.getReservations().then(data => {
-                        setReservations(data);
-                        setIsLoadingReservations(false);
-                      });
+                      ApiService.getReservations()
+                        .then(data => {
+                          setReservations(data);
+                        })
+                        .catch(() => {
+                          triggerNotification(
+                            'error',
+                            language === 'pl'
+                              ? 'Nie udało się odświeżyć rezerwacji.'
+                              : 'Failed to refresh reservations.'
+                          );
+                        })
+                        .finally(() => {
+                          setIsLoadingReservations(false);
+                        });
                     }}
                     className="px-4 py-2 border border-neutral-800 hover:border-gold hover:text-gold text-[9px] font-mono uppercase tracking-widest transition-colors cursor-pointer"
                   >

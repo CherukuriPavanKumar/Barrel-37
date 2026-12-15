@@ -139,7 +139,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
                   href={CONTACT_CONFIG.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t.findWhatsappBtn} — ${CONTACT_CONFIG.phoneDisplay}`}
+                  aria-label={`${t.findWhatsappBtn} - ${CONTACT_CONFIG.phoneDisplay}`}
                   className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
                   <MessageCircle size={14} className="text-gold" />
@@ -149,7 +149,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
                 <a
                   id="findus_link_email"
                   href={CONTACT_CONFIG.emailHref}
-                  aria-label={`${t.findEmailBtn} — ${CONTACT_CONFIG.email}`}
+                  aria-label={`${t.findEmailBtn} - ${CONTACT_CONFIG.email}`}
                   className="py-3 px-4 border border-neutral-800 hover:border-gold text-cream hover:text-gold text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
                 >
                   <Mail size={14} className="text-gold" />
@@ -219,7 +219,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
               href={CONTACT_CONFIG.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.facebookDesc}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.facebookDesc}`}
               className="group border border-neutral-900 bg-[#070707] hover:border-[#1877F2]/60 hover:bg-[#0c0c0c] p-5 transition-all duration-300 flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#1877F2] focus-visible:outline-offset-2"
             >
               <div className="flex items-center gap-4 min-w-0">
@@ -247,7 +247,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
               href={CONTACT_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.instagramDesc}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.instagramDesc}`}
               className="group border border-neutral-900 bg-[#070707] hover:border-[#E4405F]/60 hover:bg-[#0c0c0c] p-5 transition-all duration-300 flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#E4405F] focus-visible:outline-offset-2"
             >
               <div className="flex items-center gap-4 min-w-0">
@@ -275,7 +275,7 @@ export default function FindUsSection({ language, onReserveClick }: FindUsSectio
               href={CONTACT_CONFIG.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${CONTACT_CONFIG.businessName} — ${t.googleReviewsLabel}`}
+              aria-label={`${CONTACT_CONFIG.businessName} - ${t.googleReviewsLabel}`}
               className="group border border-gold/40 bg-[#0d0b08] hover:border-gold hover:bg-[#14110c] p-5 transition-all duration-300 flex items-center justify-between gap-4 gold-glow focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
             >
               <div className="flex items-center gap-4 min-w-0">

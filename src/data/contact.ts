@@ -1,3 +1,5 @@
+import type { Language, Reservation } from '../types';
+
 export const CONTACT_CONFIG = {
   businessName: 'Barrel 37 Bar and Kitchen',
   shortBrand: 'BARREL 37',
@@ -23,3 +25,74 @@ export const CONTACT_CONFIG = {
   instagramUrl: 'https://www.instagram.com/barrel37_krakow?fqnt=MWk3YXppbm1yNDd3dQ==',
   googleReviewsUrl: 'https://maps.app.goo.gl/WsWxhfJxtsbtuUCX7?g_st=ic',
 } as const;
+
+export type WhatsAppReservationInput = Omit<Reservation, 'confirmationCode'> & {
+  confirmationCode?: string;
+};
+
+export function buildReservationWhatsAppMessage(
+  reservation: WhatsAppReservationInput,
+  language: Language = 'pl'
+): string {
+  const isPl = language === 'pl';
+  const ref = reservation.confirmationCode?.trim();
+  const specialRequests = reservation.specialRequests?.trim();
+
+  const lines = isPl
+    ? [
+        'Dzień dobry, zespole Barrel 37!',
+        '',
+        'Chciałbym/Chciałabym wysłać prośbę o rezerwację.',
+        '',
+        '*Szczegóły rezerwacji:*',
+        `- Imię i nazwisko: ${reservation.fullName.trim()}`,
+        `- E-mail: ${reservation.email.trim()}`,
+        `- Telefon: ${reservation.phone.trim()}`,
+        `- Data: ${reservation.date}`,
+        `- Godzina: ${reservation.time}`,
+        `- Liczba gości: ${reservation.guests}`,
+      ]
+    : [
+        'Hello Barrel 37 team!',
+        '',
+        'I would like to request a reservation.',
+        '',
+        '*Reservation details:*',
+        `- Guest name: ${reservation.fullName.trim()}`,
+        `- Email: ${reservation.email.trim()}`,
+        `- Phone: ${reservation.phone.trim()}`,
+        `- Date: ${reservation.date}`,
+        `- Time: ${reservation.time}`,
+        `- Number of guests: ${reservation.guests}`,
+      ];
+
+  if (specialRequests) {
+    lines.push(`- ${isPl ? 'Specjalne życzenia' : 'Special requests'}: ${specialRequests}`);
+  }
+
+  if (ref) {
+    lines.push('');
+    lines.push(
+      isPl ? `*Numer zgłoszenia:* ${ref}` : `*Reservation reference:* ${ref}`
+    );
+  }
+
+  lines.push('');
+  lines.push(
+    isPl
+      ? 'Proszę o informację, czy rezerwacja może zostać potwierdzona.'
+      : 'Please let me know if this reservation can be accommodated.'
+  );
+  lines.push('');
+  lines.push(isPl ? 'Dziękuję!' : 'Thank you!');
+
+  return lines.join('\n');
+}
+
+export function buildReservationWhatsAppUrl(
+  reservation: WhatsAppReservationInput,
+  language: Language = 'pl'
+): string {
+  const message = buildReservationWhatsAppMessage(reservation, language);
+  return `${CONTACT_CONFIG.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
